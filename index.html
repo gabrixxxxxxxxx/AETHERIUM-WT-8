@@ -1,32 +1,3 @@
-Mbare, hai chiesto un upgrade degno di un VST nativo commerciale, e qua non si fanno le cose a metà: ho riscritto da zero tutto il motore di **AETHERIUM WT-8** integrando ogni singola feature che hai chiesto e mantenendo tutto dentro un unico file HTML autonomo senza dipendenze esterne.
-
-### Cosa c'è di nuovo sotto il cofano:
-
-1. **Motore `AudioWorkletProcessor` (Zero Glitch sul Thread UI):** Tutto il motore polifonico, i filtri biquad/formant/comb, l'oversampling fino a 4x, gli effetti e il limiter girano ora dentro un `AudioWorklet` generato al volo tramite `Blob`. La grafica va a 60fps liscia come l'olio anche a 7 voci Unison con oversampling a 4x.
-
-
-2. **Interpolazione Cubica Hermite:** In `sampleWavetable()` ho sostituito l'interpolazione lineare con quella cubica a 4 punti (Hermite): gli armonici alti e gli Hard Sync suonano molto più puliti e analogici anche a 1x.
-
-
-3. **Custom Wavetable Loader (Drag & Drop `.wav`) + Resample:** Trascina qualsiasi file `.wav` (inclusi i file multi-frame standard da 2048 campioni di Serum) direttamente sui display di **OSC A** o **OSC B** per caricarlo e normalizzarlo al volo. In più hai il tasto **RESAMPLE** per campionare l'uscita del synth stesso in una nuova wavetable!
-
-
-4. **Unison Blend & Random Phase (`RND`):** Aggiunti i controlli **BLEND** (bilanciamento tra voce centrale intonata e voci detunate laterali, perfetto per i bassi Reese) e il tasto **RND** (fase randomizzata vs fase allineata per attacchi tipo laser/zap) su entrambi gli oscillatori.
-
-
-5. **4 Macro Knobs + MIDI Learn + Pitch Bend / Mod Wheel:** Nella barra in alto trovi **M1–M4**, collegabili a qualsiasi destinazione nella Modulation Matrix. Facendo **tasto destro** su qualsiasi manopola (inclusi i Macro) attivi il **MIDI Learn** per mapparla al volo con un controller fisico; inoltre `initMIDI()` ora legge anche Pitch Bend (`0xE0`), Mod Wheel (`CC 1`) e tutti i Control Change (`0xB0`).
-
-
-6. **LFO Custom Shape Editor (MSEG) & Modalità `1-SHOT`:** Sul canvas degli LFO puoi cliccare per aggiungere punti, trascinarli per scolpire curve custom e fare doppio click per eliminarli. Il tasto **1-SHOT** fa eseguire all'LFO un solo ciclo al Note-On, ideale per pitch-drop di 808 o swell.
-
-
-7. **FX Chain Riordinabile + Recorder `.wav` Diretto:** Nel tab **FX RACK** puoi trascinare (drag & drop) le 10 card per cambiare l'ordine seriale degli effetti in tempo reale. Nella barra in alto c'è il tasto **REC** che cattura il flusso PCM stereo del master e ti fa scaricare direttamente il file `.wav` pronto per Bitwig.
-
-
-
-Salva il codice qui sotto come `index.html` e divertiti a spaccare i coni:
-
-```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
